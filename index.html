@@ -1,8 +1,231 @@
 <!doctype html>
 <html lang="ja">
-<head><meta charset="utf-8"><title>なにたべスロット</title></head>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tak_mts_appdev</title>
+<meta name="description" content="個人開発のポートフォリオ。iOSアプリ「なにたべスロット」や業務自動化ツールなどを作っています。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #E8804C;
+    --primary-dark: #D46A35;
+    --secondary: #E5A9A0;
+    --bg: #FBF3EC;
+    --surface: #FFFFFF;
+    --text-primary: #4A3527;
+    --text-secondary: #8A6F5C;
+    --border: #EAD9C9;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.7;
+  }
+  a { color: var(--primary-dark); }
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 48px 20px 80px;
+  }
+  header.hero {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+  header.hero h1 {
+    font-size: 1.9rem;
+    margin: 0 0 8px;
+    font-weight: 700;
+  }
+  header.hero p {
+    color: var(--text-secondary);
+    margin: 0 0 16px;
+  }
+  .links a {
+    display: inline-block;
+    margin: 0 8px;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .links a:hover { border-color: var(--primary); }
+
+  h2.section-title {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 8px;
+    margin: 48px 0 20px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+  .card img.icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    flex-shrink: 0;
+  }
+  .card .body { flex: 1; min-width: 0; }
+  .card h3 {
+    margin: 0 0 6px;
+    font-size: 1.15rem;
+  }
+  .card p.desc {
+    margin: 0 0 12px;
+    color: var(--text-primary);
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .tag {
+    font-size: 0.78rem;
+    background: var(--bg);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px 10px;
+  }
+  .card .cta a {
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--primary-dark);
+  }
+  .card .cta a::after { content: " →"; }
+
+  .demo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  .demo-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    text-decoration: none;
+    color: var(--text-primary);
+    display: block;
+  }
+  .demo-card:hover { border-color: var(--primary); }
+  .demo-card .demo-title {
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .demo-card .demo-desc {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 64px;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 480px) {
+    .card { flex-direction: column; align-items: center; text-align: center; }
+    .tags { justify-content: center; }
+  }
+</style>
+</head>
 <body>
-<h1>なにたべスロット</h1>
-<p>今日の献立をスロットで決めるiOSアプリです。</p>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>tak_mts_appdev</h1>
+    <p>個人開発でアプリや業務自動化ツールを作っています。</p>
+    <div class="links">
+      <a href="https://x.com/tak_mts_appdev" target="_blank" rel="noopener">X (Twitter)</a>
+      <a href="https://github.com/takanorima" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <section>
+    <h2 class="section-title">Apps</h2>
+
+    <div class="card">
+      <img class="icon" src="assets/nanitabe-icon.png" alt="なにたべスロット アイコン">
+      <div class="body">
+        <h3>なにたべスロット</h3>
+        <p class="desc">
+          「今日のご飯なに?」を、スロットマシーンを回してサクッと決めるiOSアプリ。
+          献立リストを食材・調理カテゴリーで登録しておき、気分に合わせて絞り込んでスロットを回す。
+          決定した献立は日付・食事タイミングつきでプランと履歴に残る。
+        </p>
+        <div class="tags">
+          <span class="tag">Flutter / Dart</span>
+          <span class="tag">Riverpod</span>
+          <span class="tag">sqflite</span>
+          <span class="tag">AdMob</span>
+          <span class="tag">iOS</span>
+        </div>
+        <div class="cta">
+          <a href="https://apps.apple.com/app/id6503482672" target="_blank" rel="noopener">App Storeで見る</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Tools</h2>
+
+    <div class="card">
+      <div class="body">
+        <h3>イオンネットスーパー 定番注文自動化</h3>
+        <p class="desc">
+          イオンネットスーパーの定番商品を、JANコードで検索してカートに追加するところまでを自動化するスクリプト。
+          商品マスタから注文したいものを対話的に選ぶと注文リストが作られ、GitHub Actionsで定期実行できる。
+          注文確定・決済は自動化せず、最終確認は必ず自分の目で行う設計。
+        </p>
+        <div class="tags">
+          <span class="tag">Node.js</span>
+          <span class="tag">GitHub Actions</span>
+          <span class="tag">ブラウザ自動化</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Mini demos</h2>
+    <div class="demo-grid">
+      <a class="demo-card" href="demos/tictactoe.html">
+        <div class="demo-title">三目並べ</div>
+        <div class="demo-desc">シンプルな2人対戦の三目並べ</div>
+      </a>
+      <a class="demo-card" href="demos/fist_clash.html">
+        <div class="demo-title">拳の押し合い</div>
+        <div class="demo-desc">2人で連打して押し合うミニゲーム</div>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 tak_mts_appdev
+  </footer>
+
+</div>
 </body>
 </html>

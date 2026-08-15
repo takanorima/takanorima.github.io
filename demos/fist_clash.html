@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>拳の押し合い</title>
+<style>
+  body {
+    font-family: sans-serif;
+    text-align: center;
+    margin-top: 40px;
+    user-select: none;
+  }
+  #status {
+    font-size: 22px;
+    margin-bottom: 20px;
+    height: 30px;
+  }
+  .arena {
+    position: relative;
+    width: 600px;
+    height: 120px;
+    margin: 0 auto 30px;
+    background: linear-gradient(to right, #ffdddd 0%, #ffffff 50%, #ddddff 100%);
+    border: 3px solid #333;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .center-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #999;
+  }
+
+  /* --- glove shape ---
+     デフォルトは右向き(手首=cuffが左、拳=mittが右)。
+     B側は scaleX(-1) で左向きに反転して使う。 */
+  .glove {
+    position: absolute;
+    top: 50%;
+    width: 90px;
+    height: 70px;
+    transition: left 0.05s linear;
+  }
+  .glove .cuff {
+    position: absolute;
+    left: 0;
+    top: 16px;
+    width: 30px;
+    height: 40px;
+    border-radius: 8px 0 0 8px;
+  }
+  .glove .mitt {
+    position: absolute;
+    left: 22px;
+    top: 3px;
+    width: 62px;
+    height: 64px;
+    border-radius: 50% 60% 60% 50%;
+  }
+  .glove .thumb {
+    position: absolute;
+    left: 46px;
+    top: -10px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+  }
+
+  #fistA {
+    transform: translateY(-50%) translateX(-100%);
+  }
+  #fistA .cuff, #fistA .mitt, #fistA .thumb {
+    background: #e74c3c;
+  }
+
+  #fistB {
+    transform: translateY(-50%) scaleX(-1);
+  }
+  #fistB .cuff, #fistB .mitt, #fistB .thumb {
+    background: #3498db;
+  }
+
+  .controls {
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+  }
+  .side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .side h2 {
+    margin-bottom: 5px;
+  }
+  .count {
+    font-size: 20px;
+    margin-bottom: 4px;
+  }
+  .key-hint {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 10px;
+  }
+  .key-hint kbd {
+    display: inline-block;
+    padding: 2px 8px;
+    border: 1px solid #999;
+    border-radius: 4px;
+    background: #f5f5f5;
+    font-family: monospace;
+  }
+  button.mash {
+    font-size: 24px;
+    padding: 20px 40px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    color: white;
+  }
+  #btnA {
+    background: #e74c3c;
+  }
+  #btnB {
+    background: #3498db;
+  }
+  button.mash:active,
+  button.mash.pressed {
+    transform: scale(0.95);
+  }
+  #resetBtn {
+    margin-top: 30px;
+    font-size: 16px;
+    padding: 8px 20px;
+  }
+</style>
+</head>
+<body>
+
+<p><a href="../index.html">← トップに戻る</a></p>
+<h1>拳の押し合い</h1>
+<div id="status">連打して相手を押し切れ！</div>
+
+<div class="arena">
+  <div class="center-line"></div>
+  <div class="glove" id="fistA">
+    <div class="cuff"></div>
+    <div class="mitt"></div>
+    <div class="thumb"></div>
+  </div>
+  <div class="glove" id="fistB">
+    <div class="cuff"></div>
+    <div class="mitt"></div>
+    <div class="thumb"></div>
+  </div>
+</div>
+
+<div class="controls">
+  <div class="side">
+    <h2>プレイヤー A</h2>
+    <div class="count">押下数: <span id="countA">0</span></div>
+    <div class="key-hint">キーボード: <kbd>A</kbd></div>
+    <button class="mash" id="btnA">連打！</button>
+  </div>
+  <div class="side">
+    <h2>プレイヤー B</h2>
+    <div class="count">押下数: <span id="countB">0</span></div>
+    <div class="key-hint">キーボード: <kbd>L</kbd></div>
+    <button class="mash" id="btnB">連打！</button>
+  </div>
+</div>
+
+<button id="resetBtn" onclick="resetGame()">リセット</button>
+
+<script>
+  const THRESHOLD = 15; // このリード数差で勝利
+
+  let countA = 0;
+  let countB = 0;
+  let gameOver = false;
+
+  const fistA = document.getElementById("fistA");
+  const fistB = document.getElementById("fistB");
+  const statusEl = document.getElementById("status");
+  const btnA = document.getElementById("btnA");
+  const btnB = document.getElementById("btnB");
+
+  function updatePositions() {
+    const diff = countA - countB; // 正ならAが優勢
+    const clamped = Math.max(-THRESHOLD, Math.min(THRESHOLD, diff));
+    const percent = 50 + (clamped / THRESHOLD) * 50; // 0〜100%
+    fistA.style.left = percent + "%";
+    fistB.style.left = percent + "%";
+  }
+
+  function checkWinner() {
+    const diff = countA - countB;
+    if (diff >= THRESHOLD) {
+      statusEl.textContent = "プレイヤー A の勝利！";
+      gameOver = true;
+    } else if (diff <= -THRESHOLD) {
+      statusEl.textContent = "プレイヤー B の勝利！";
+      gameOver = true;
+    }
+  }
+
+  function pressA() {
+    if (gameOver) return;
+    countA++;
+    document.getElementById("countA").textContent = countA;
+    updatePositions();
+    checkWinner();
+  }
+
+  function pressB() {
+    if (gameOver) return;
+    countB++;
+    document.getElementById("countB").textContent = countB;
+    updatePositions();
+    checkWinner();
+  }
+
+  function flashButton(btn) {
+    btn.classList.add("pressed");
+    setTimeout(() => btn.classList.remove("pressed"), 60);
+  }
+
+  btnA.addEventListener("click", () => { pressA(); flashButton(btnA); });
+  btnB.addEventListener("click", () => { pressB(); flashButton(btnB); });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.repeat) return; // 押しっぱなし連打を無効化（キーの連打が必要）
+    const key = e.key.toLowerCase();
+    if (key === "a") {
+      pressA();
+      flashButton(btnA);
+    } else if (key === "l") {
+      pressB();
+      flashButton(btnB);
+    }
+  });
+
+  function resetGame() {
+    countA = 0;
+    countB = 0;
+    gameOver = false;
+    document.getElementById("countA").textContent = "0";
+    document.getElementById("countB").textContent = "0";
+    statusEl.textContent = "連打して相手を押し切れ！";
+    updatePositions();
+  }
+
+  updatePositions();
+</script>
+
+</body>
+</html>
